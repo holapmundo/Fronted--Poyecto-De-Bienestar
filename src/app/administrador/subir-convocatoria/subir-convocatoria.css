@@ -1,0 +1,301 @@
+
+  root {
+    --sena-green: #39a900;
+    --sena-dark: #2d8a00;
+    --sena-light: #e8f5e1;
+    --teal: #3dbcb8;
+    --teal-dark: #2a9a96;
+    --teal-light: #e0f5f4;
+    --sidebar-bg: #f5f7fa;
+    --sidebar-width: 200px;
+    --text-dark: #222;
+    --text-mid: #555;
+    --text-light: #888;
+    --card-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    --radius: 18px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #eef2f7;
+    display: flex;
+    min-height: 100vh;
+    color: var(--text-dark);
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    width: var(--sidebar-width);
+    min-height: 100vh;
+    background: #fff;
+    border-right: 1px solid #e4e8ef;
+    display: flex;
+    flex-direction: column;
+    padding: 0 0 24px 0;
+    position: fixed;
+    top: 0; left: 0;
+    z-index: 100;
+  }
+
+  .sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 18px 18px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .logo-icon {
+    width: 38px; height: 38px;
+    background: var(--sena-green);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+    font-weight: 900;
+    font-size: 14px;
+    letter-spacing: -0.5px;
+    flex-shrink: 0;
+  }
+
+  .logo-text { line-height: 1.2; }
+  .logo-text .bold { font-weight: 800; font-size: 13px; color: var(--sena-green); }
+  .logo-text .sub  { font-size: 10px; color: var(--text-light); font-weight: 600; }
+
+  .sidebar-nav { flex: 1; padding: 16px 10px; display: flex; flex-direction: column; gap: 4px; }
+
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px; font-weight: 700;
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: background .18s, color .18s;
+    text-decoration: none;
+  }
+  .nav-item:hover { background: var(--sena-light); color: var(--sena-dark); }
+  .nav-item.active { background: var(--sena-light); color: var(--sena-green); }
+  .nav-item .icon { font-size: 16px; }
+
+  .sidebar-footer {
+    padding: 0 10px;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+
+  /* ── MAIN ── */
+  .main {
+    margin-left: var(--sidebar-width);
+    flex: 1;
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .page-title {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-light);
+    margin-bottom: 4px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    display: flex;
+    min-height: 220px;
+    position: relative;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 36px rgba(0,0,0,0.13);
+  }
+
+  /* ─ Card Transporte ─ */
+  .card-transport {
+    background: linear-gradient(130deg, #4cbc2e 0%, #2fa200 60%, #237d00 100%);
+  }
+
+  .card-transport .card-visual {
+    flex: 1.2;
+    position: relative;
+    display: flex; align-items: flex-end; justify-content: center;
+    padding: 20px 0 0 24px;
+    overflow: hidden;
+  }
+
+  .card-transport .card-visual::before {
+    content: '';
+    position: absolute;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    top: -60px; left: -60px;
+  }
+
+  .card-transport .card-visual::after {
+    content: '';
+    position: absolute;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+    bottom: -40px; right: 20px;
+  }
+
+  .card-transport .card-heading {
+    position: absolute;
+    top: 28px; left: 28px;
+    color: #fff;
+  }
+
+  .card-heading .label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.15;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  }
+
+  .bus-placeholder {
+    width: 200px; height: 110px;
+    background: rgba(255,255,255,0.18);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 64px;
+    margin-bottom: 18px;
+    position: relative; z-index: 1;
+  }
+
+  .pin-dot {
+    position: absolute;
+    top: 18px; right: 36px;
+    font-size: 28px;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+  }
+
+  .dashed-line {
+    position: absolute;
+    bottom: 34px; left: 50px; right: 0;
+    height: 2px;
+    border-top: 2.5px dashed rgba(255,255,255,0.4);
+  }
+
+  .card-transport .card-info {
+    flex: 1;
+    background: #fff;
+    padding: 28px 28px 24px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+
+  .card-info .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+  }
+
+  .card-info p {
+    font-size: 12.5px;
+    color: var(--text-mid);
+    line-height: 1.65;
+    flex: 1;
+    margin-bottom: 20px;
+  }
+
+  .btn-upload {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 22px;
+    border-radius: 10px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px; font-weight: 800;
+    cursor: pointer;
+    border: none;
+    transition: filter .18s, transform .15s;
+    letter-spacing: 0.3px;
+    align-self: flex-start;
+  }
+  .btn-upload:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn-upload:active { transform: scale(.97); }
+
+  .btn-green {
+    background: var(--sena-green);
+    color: #fff;
+  }
+
+  .btn-teal {
+    background: var(--teal);
+    color: #fff;
+  }
+
+  /* ─ Card Alimentaria ─ */
+  .card-food { flex-direction: row-reverse; }
+
+  .card-food .card-visual {
+    flex: 1.2;
+    background: linear-gradient(130deg, #3dbcb8 0%, #2a9a96 60%, #1d7a76 100%);
+    position: relative;
+    display: flex; align-items: flex-end; justify-content: center;
+    padding: 20px 0 0;
+    overflow: hidden;
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+
+  .card-food .card-visual::before {
+    content: '';
+    position: absolute;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.09);
+    top: -50px; right: -50px;
+  }
+
+  .leaf-deco {
+    position: absolute;
+    top: 12px; left: 12px;
+    font-size: 32px;
+    opacity: 0.6;
+  }
+  .fruit-deco {
+    position: absolute;
+    top: 14px; right: 16px;
+    font-size: 24px;
+  }
+  .bowl-deco {
+    position: absolute;
+    bottom: 10px; right: 14px;
+    font-size: 22px;
+  }
+
+  .card-food .card-heading {
+    position: absolute;
+    bottom: 28px; right: 24px;
+    text-align: right;
+    color: #fff;
+  }
+
+  .person-placeholder {
+    width: 120px; height: 160px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 14px 14px 0 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 60px;
+    position: relative; z-index: 1;
+  }
+
+  .card-food .card-info {
+    flex: 1;
+    background: #fff;
+    padding: 28px 28px 24px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    border-radius: var(--radius) 0 0 var(--radius);
+  }

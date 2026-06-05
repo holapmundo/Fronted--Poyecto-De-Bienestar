@@ -1,0 +1,611 @@
+<p>registro-socioeconomico works!</p>
+<div class="card">
+
+  <!-- ENCABEZADO -->
+  <div class="header">
+    <div>
+      <h1>Formato de Registro Socioeconómico</h1>
+      <p>SENA · GFPI-F-027 V09 · Gestión de Formación Profesional Integral · Diciembre 2025</p>
+    </div>
+  </div>
+
+  <!-- AVISO -->
+  <div class="aviso">
+    ⚠ <strong>IMPORTANTE:</strong> Reporte solamente información verdadera. Reportar información falsa es un delito y los resultados pueden ser anulados (Art. 296 Código Penal y art. 9 Ley 1324 de 2009).
+  </div>
+
+  <form id="mainForm" novalidate>
+
+
+                <!-- ══ APOYO ══ -->
+    <p class="titulo-seccion">Apoyo socioeconómico para el que se postula</p>
+
+    <div class="campo">
+      <span class="etiqueta">Seleccione el tipo de apoyo <span class="req">*</span></span>
+      <div class="opciones col">
+        <label><input type="radio" name="apoyo" value="fic" required/> Apoyo de sostenimiento FIC</label>
+        <label><input type="radio" name="apoyo" value="regular"/> Apoyo de sostenimiento regular</label>
+        <label><input type="radio" name="apoyo" value="transporte"/> Apoyo de transporte</label>
+        <label><input type="radio" name="apoyo" value="alimentacion"/> Apoyo de alimentación</label>
+        <label><input type="radio" name="apoyo" value="convivencia"/> Centros de Convivencia</label>
+        <label><input type="radio" name="apoyo" value="tecnologicos"/> Medios tecnológicos – plan de datos</label>
+      </div>
+    </div>
+
+        <!-- ══ DATOS DEL APRENDIZ ══ -->
+    <p class="titulo-seccion">Datos del aprendiz aspirante al apoyo socioeconómico</p>
+
+    <div class="campo">
+      <span class="etiqueta">Nombres y apellidos <span class="req">*</span></span>
+      <div class="fila-dos">
+        <div>
+          <input type="text" name="nombre" placeholder="Nombres" required/>
+          <span class="sub">Nombres</span>
+        </div>
+        <div>
+          <input type="text" name="apellido" placeholder="Apellidos" required/>
+          <span class="sub">Apellidos</span>
+        </div>
+      </div>
+    </div>
+    <div class="separador"></div>
+
+    <div class="campo">
+      <span class="etiqueta">Tipo de documento <span class="req">*</span></span>
+      <div class="opciones">
+        <label><input type="radio" name="tipo_doc" value="CC" required/> CC</label>
+        <label><input type="radio" name="tipo_doc" value="TI"/> TI</label>
+        <label><input type="radio" name="tipo_doc" value="CE"/> CE</label>
+        <label><input type="radio" name="tipo_doc" value="OTRA"/> Otra</label>
+      </div>
+    </div>
+    <div class="separador"></div>
+
+    <div class="campo">
+      <span class="etiqueta">Número y lugar de expedición <span class="req">*</span></span>
+      <div class="fila-dos">
+        <div>
+          <input type="text" name="num_doc" placeholder="Número de documento" required/>
+          <span class="sub">Número</span>
+        </div>
+        <div>
+          <input type="text" name="lugar_exp" placeholder="Ciudad de expedición"/>
+          <span class="sub">Lugar de expedición</span>
+        </div>
+      </div>
+    </div>
+    <div class="separador"></div>
+
+    <div class="campo">
+      <span class="etiqueta">Género, edad y SISBEN</span>
+      <div class="fila-cuatro">
+        <div>
+          <select name="genero">
+            <option value="" disabled selected>Género</option>
+            <option value="F">Femenino (F)</option>
+            <option value="M">Masculino (M)</option>
+            <option value="NB">No Binario</option>
+          </select>
+        </div>
+        <div>
+          <input type="number" name="edad" placeholder="Edad" min="14" max="99"/>
+        </div>
+        <div>
+          <select name="sisben_grupo">
+            <option value="" disabled selected>Grupo SISBEN</option>
+            <option>A</option><option>B</option>
+            <option>C</option><option>D</option>
+            <option>No aplica</option>
+          </select>
+        </div>
+        <div>
+          <input type="text" name="sisben_num" placeholder="N° SISBEN"/>
+        </div>
+      </div>
+    </div>
+    <div class="separador"></div>
+
+    <div class="campo">
+      <span class="etiqueta">Lugar de residencia</span>
+      <div class="fila-dos" style="margin-bottom:10px">
+        <input type="text" name="departamento" placeholder="Departamento"/>
+        <input type="text" name="municipio" placeholder="Municipio"/>
+      </div>
+      <input type="text" name="direccion" placeholder="Dirección completa"/>
+    </div>
+    <div class="separador"></div>
+
+    <div class="campo">
+      <span class="etiqueta">Datos de contacto</span>
+      <div class="fila-dos">
+        <div>
+          <input type="tel" name="telefono" placeholder="(000) 000-0000" required/>
+          <span class="sub">Número de contacto</span>
+        </div>
+        <div>
+          <input type="email" name="correo" placeholder="correo@ejemplo.com"/>
+          <span class="sub">Correo electrónico</span>
+        </div>
+        <div>
+          <input type="text" name="contacto_nombre" placeholder="Nombre completo"/>
+          <span class="sub">Nombre de persona de contacto</span>
+        </div>
+        <div>
+          <input type="tel" name="contacto_tel" placeholder="Teléfono"/>
+          <span class="sub">Teléfono de contacto</span>
+        </div>
+      </div>
+    </div>
+
+         <!-- ══ DATOS DE FORMACIÓN ══ -->
+    <p class="titulo-seccion">Datos de formación</p>
+
+    <div class="campo">
+      <span class="etiqueta">Programa de Formación <span class="req">*</span></span>
+      <input type="text" name="programa" placeholder="Nombre del programa" required/>
+    </div>
+    <div class="separador"></div>
+
+    <div class="campo">
+      <span class="etiqueta">N° de Grupo</span>
+      <input type="text" name="num_grupo" class="input-chico" placeholder="Ej. 2846725"/>
+    </div>
+    <div class="separador"></div>
+
+    <div class="campo">
+      <span class="etiqueta">Modalidad de Formación <span class="req">*</span></span>
+      <div class="opciones">
+        <label><input type="radio" name="modalidad" value="presencial" required/> Presencial</label>
+        <label><input type="radio" name="modalidad" value="virtual"/> Virtual</label>
+        <label><input type="radio" name="modalidad" value="distancia"/> A distancia</label>
+      </div>
+    </div>
+
+
+
+    <!-- ══ DATOS GENERALES ══ -->
+    <p class="titulo-seccion">Datos generales</p>
+
+    <div class="campo">
+      <span class="etiqueta">Fecha <span class="req">*</span></span>
+      <input type="date" name="fecha" class="input-chico" required/>
+    </div>
+    <div class="separador"></div>
+
+    <div class="campo">
+      <span class="etiqueta">Centro de Formación <span class="req">*</span></span>
+      <input type="text" name="centro" placeholder="Nombre del centro de formación" required/>
+    </div>
+    <div class="separador"></div>
+
+    <div class="campo">
+      <span class="etiqueta">Regional <span class="req">*</span></span>
+      <input type="text" name="regional" placeholder="Regional SENA" class="input-chico" required/>
+    </div>
+    
+
+    <!-- ══ REPRESENTANTE LEGAL ══ -->
+    <p class="titulo-seccion">Representante legal o tutor (solo menores de edad)</p>
+
+    <div class="campo">
+      <span class="etiqueta">Nombres y apellidos del representante / tutor</span>
+      <input type="text" name="rep_nombre" placeholder="Nombre completo"/>
+    </div>
+    <div class="separador"></div>
+
+    <div class="campo">
+      <span class="etiqueta">Tipo y número de documento</span>
+      <div class="fila-tres">
+        <div>
+          <select name="rep_tipo_doc">
+            <option value="" disabled selected>Tipo</option>
+            <option>CC</option><option>CE</option><option>Otra</option>
+          </select>
+        </div>
+        <div>
+          <input type="text" name="rep_num_doc" placeholder="Número"/>
+        </div>
+        <div>
+          <input type="text" name="rep_lugar_exp" placeholder="Lugar de expedición"/>
+        </div>
+      </div>
+    </div>
+    <div class="separador"></div>
+
+    <div class="campo">
+      <span class="etiqueta">Contacto del representante</span>
+      <div class="fila-dos" style="margin-bottom:10px">
+        <input type="text" name="rep_departamento" placeholder="Departamento"/>
+        <input type="text" name="rep_municipio" placeholder="Municipio"/>
+      </div>
+      <input type="text" name="rep_direccion" placeholder="Dirección" style="margin-bottom:10px"/>
+      <div class="fila-dos">
+        <input type="tel" name="rep_telefono" placeholder="Número de contacto"/>
+        <input type="email" name="rep_correo" placeholder="Correo electrónico"/>
+      </div>
+    </div>
+    <div class="separador"></div>
+
+    <div class="campo">
+      <span class="etiqueta">Parentesco</span>
+      <input type="text" name="rep_parentesco" class="input-chico" placeholder="Ej. Madre, Padre, Tutor legal..."/>
+    </div>
+
+          <!-- ══ VIVIENDA ══ -->
+    <p class="titulo-seccion">Vivienda</p>
+
+    <div class="campo">
+      <span class="etiqueta">Ubicación de la vivienda <span class="req">*</span></span>
+      <div class="opciones">
+        <label><input type="radio" name="ubicacion" value="rural" required/> Rural</label>
+        <label><input type="radio" name="ubicacion" value="urbana"/> Urbana</label>
+      </div>
+    </div>
+    <div class="separador"></div>
+
+    <div class="campo">
+      <span class="etiqueta">Estrato socioeconómico</span>
+      <select name="estrato" class="input-chico">
+        <option value="" disabled selected>Seleccione estrato</option>
+        <option>1</option><option>2</option><option>3</option>
+        <option>4</option><option>5</option><option>6</option>
+      </select>
+    </div>
+
+
+
+        <!-- ══ SERVICIO MÉDICO ══ -->
+    <p class="titulo-seccion">Servicio médico del aprendiz</p>
+
+    <div class="campo">
+      <span class="etiqueta">Tipo de régimen <span class="req">*</span></span>
+      <div class="opciones">
+        <label><input type="radio" name="regimen" value="contributivo" required/> Contributivo</label>
+        <label><input type="radio" name="regimen" value="subsidiado"/> Subsidiado</label>
+      </div>
+    </div>
+    <div class="separador"></div>
+
+    <div class="campo">
+      <span class="etiqueta">EPS</span>
+      <input type="text" name="eps" class="input-chico" placeholder="Nombre de la EPS"/>
+    </div>
+    <div class="separador"></div>
+
+    <div class="campo">
+      <span class="etiqueta">Tipo de vinculación</span>
+      <div class="opciones">
+        <label><input type="radio" name="vinculacion" value="cotizante"/> Cotizante</label>
+        <label><input type="radio" name="vinculacion" value="beneficiario"/> Beneficiario</label>
+        <label><input type="radio" name="vinculacion" value="cabeza"/> Cabeza de familia</label>
+      </div>
+    </div>
+
+  
+
+    <!-- ══ INFORMACIÓN SOCIOECONÓMICA ══ -->
+    <p class="titulo-seccion">Información socioeconómica</p>
+
+    <div class="campo">
+      <table class="tabla-yn">
+        <thead>
+          <tr><th>Pregunta</th><th>SÍ</th><th>NO</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1. ¿Está referenciado o es beneficiario del Programa Renta Joven?</td><td><input type="radio" name="se1" value="si"/></td><td><input type="radio" name="se1" value="no"/></td></tr>
+          <tr><td>2. ¿Actualmente tiene contrato de aprendizaje?</td><td><input type="radio" name="se2" value="si"/></td><td><input type="radio" name="se2" value="no"/></td></tr>
+          <tr><td>3. ¿Ha sido beneficiario de apoyos de sostenimiento FIC en otro programa de formación?</td><td><input type="radio" name="se3" value="si"/></td><td><input type="radio" name="se3" value="no"/></td></tr>
+          <tr><td>4. ¿Ha sido beneficiario de apoyos de sostenimiento REGULAR en otro programa?</td><td><input type="radio" name="se4" value="si"/></td><td><input type="radio" name="se4" value="no"/></td></tr>
+          <tr><td>5. ¿Tiene vínculo laboral o contrato de prestación de servicios con ingresos económicos?</td><td><input type="radio" name="se5" value="si"/></td><td><input type="radio" name="se5" value="no"/></td></tr>
+          <tr><td>6. ¿Tiene patrocinio o prácticas laborales con ingresos económicos?</td><td><input type="radio" name="se6" value="si"/></td><td><input type="radio" name="se6" value="no"/></td></tr>
+          <tr><td>7. ¿Tiene apoyo de alimentación temporal o ración alimentaria del SENA?</td><td><input type="radio" name="se7" value="si"/></td><td><input type="radio" name="se7" value="no"/></td></tr>
+          <tr><td>8. ¿Es beneficiario de apoyo de transporte otorgado por el SENA?</td><td><input type="radio" name="se8" value="si"/></td><td><input type="radio" name="se8" value="no"/></td></tr>
+          <tr><td>9. ¿Es beneficiario de apoyo de medios tecnológicos del SENA?</td><td><input type="radio" name="se9" value="si"/></td><td><input type="radio" name="se9" value="no"/></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ══ CONDICIONES DEL APRENDIZ ══ -->
+    <p class="titulo-seccion">Condiciones del aprendiz</p>
+
+    <div class="campo">
+      <table class="tabla-yn">
+        <thead>
+          <tr><th>Condición</th><th>SÍ</th><th>NO</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Aprendiz víctima del conflicto armado (Ley 1448 de 2011)</td><td><input type="radio" name="ca1" value="si"/></td><td><input type="radio" name="ca1" value="no"/></td></tr>
+          <tr><td>¿Se reconoce como víctima de violencia basada en género o contra la mujer?</td><td><input type="radio" name="ca2" value="si"/></td><td><input type="radio" name="ca2" value="no"/></td></tr>
+          <tr><td>¿Se reconoce como aprendiz en situación de discapacidad?</td><td><input type="radio" name="ca3" value="si"/></td><td><input type="radio" name="ca3" value="no"/></td></tr>
+          <tr><td>¿Se reconoce como madre o padre cabeza de familia?</td><td><input type="radio" name="ca4" value="si"/></td><td><input type="radio" name="ca4" value="no"/></td></tr>
+          <tr><td>¿Es aprendiz embarazada o en periodo de lactancia (hasta 1 año después del parto)?</td><td><input type="radio" name="ca5" value="si"/></td><td><input type="radio" name="ca5" value="no"/></td></tr>
+          <tr><td>¿Pertenece a comunidades NARP, Pueblo ROM o Población Indígena?</td><td><input type="radio" name="ca6" value="si"/></td><td><input type="radio" name="ca6" value="no"/></td></tr>
+          <tr><td>¿En situación de desplazamiento por fenómenos naturales (últimos 2 años)?</td><td><input type="radio" name="ca7" value="si"/></td><td><input type="radio" name="ca7" value="no"/></td></tr>
+          <tr><td>¿Es aprendiz con nivel SISBEN grupo A (1,2,3,4 y 5)?</td><td><input type="radio" name="ca8" value="si"/></td><td><input type="radio" name="ca8" value="no"/></td></tr>
+          <tr><td>¿Es aprendiz con nivel SISBEN grupo B (1,2,3,4,5,6 y 7)?</td><td><input type="radio" name="ca9" value="si"/></td><td><input type="radio" name="ca9" value="no"/></td></tr>
+          <tr><td>¿Se reconoce como aprendiz Campesino?</td><td><input type="radio" name="ca10" value="si"/></td><td><input type="radio" name="ca10" value="no"/></td></tr>
+          <tr><td>¿Es aprendiz representante elegido según normatividad institucional?</td><td><input type="radio" name="ca11" value="si"/></td><td><input type="radio" name="ca11" value="no"/></td></tr>
+          <tr><td>¿Es aprendiz que vive en área rural?</td><td><input type="radio" name="ca12" value="si"/></td><td><input type="radio" name="ca12" value="no"/></td></tr>
+          <tr><td>¿Es vocero principal y/o suplente según normatividad institucional?</td><td><input type="radio" name="ca13" value="si"/></td><td><input type="radio" name="ca13" value="no"/></td></tr>
+          <tr><td>¿Participa en Semillero de Investigación, WorldSkills, SENAsoft o producción del Centro?</td><td><input type="radio" name="ca14" value="si"/></td><td><input type="radio" name="ca14" value="no"/></td></tr>
+          <tr><td>¿Ha tenido cupo en internado en la vigencia anterior?</td><td><input type="radio" name="ca15" value="si"/></td><td><input type="radio" name="ca15" value="no"/></td></tr>
+          <tr><td>¿Tiene certificado de nivel tecnólogo o título profesional?</td><td><input type="radio" name="ca16" value="si"/></td><td><input type="radio" name="ca16" value="no"/></td></tr>
+          <tr><td>¿Adjunta declaración juramentada?</td><td><input type="radio" name="ca17" value="si"/></td><td><input type="radio" name="ca17" value="no"/></td></tr>
+          <tr><td>¿Conoce las obligaciones como beneficiario del apoyo al que se postula?</td><td><input type="radio" name="ca18" value="si"/></td><td><input type="radio" name="ca18" value="no"/></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="campo">
+      <span class="etiqueta">Tipo de discapacidad (si aplica)</span>
+      <input type="text" name="discapacidad_tipo" placeholder="Describa el tipo de discapacidad" class="input-chico"/>
+    </div>
+
+    <!-- ══ DECLARACIÓN JURAMENTADA ══ -->
+    <p class="titulo-seccion">Declaración juramentada</p>
+
+    <!-- BLOQUE DECLARATORIO con inputs inline -->
+    <div class="declaracion">
+      <p>
+        En la ciudad/municipio de <input type="text" class="medio" name="decl_ciudad" placeholder="ciudad"/>,
+        siendo el día <input type="text" class="corto" name="decl_dia" placeholder="dd"/>,
+        del mes de <input type="text" class="medio" name="decl_mes" placeholder="mes"/>
+        del año <input type="text" class="corto" name="decl_año" placeholder="aaaa"/>.
+        Yo <input type="text" class="largo" name="decl_nombre" placeholder="nombre completo"/>,
+        identificado(a) con <input type="text" class="medio" name="decl_tipo_doc" placeholder="tipo doc."/>
+        N° <input type="text" class="medio" name="decl_num_doc" placeholder="número"/>,
+        <strong>declaro en calidad de:</strong>
+        <label class="radio-inline"><input type="radio" name="decl_calidad" value="mayor"/> Mayor de edad</label>
+        <label class="radio-inline"><input type="radio" name="decl_calidad" value="representante"/> Representante legal o tutor de <input type="text" class="largo" name="decl_representado" placeholder="nombre del aprendiz"/></label>.
+      </p>
+      <p style="margin-top:12px">
+        <strong>PRIMERO:</strong> Me llamo como lo indico en el presente documento y mi número de identificación corresponde al acá consignado.
+        <strong>SEGUNDO:</strong> De manera libre y espontánea y de acuerdo con la verdad, rindo la presente declaración.
+        <strong>TERCERO:</strong> La declaración versa sobre hechos del cual doy plena fe y testimonio.
+        <strong>CUARTO:</strong> Este testimonio lo rindo para ser presentado ante el SENA, con el fin de aportarlo como soporte a la convocatoria de apoyos socioeconómicos.
+        <strong>QUINTO:</strong> Declaro que me encuentro en la condición señalada a continuación.
+      </p>
+    </div>
+
+    <div class="campo">
+      <span class="etiqueta">Seleccione su condición (marque la que aplique)</span>
+      <div class="opciones col">
+        <label><input type="checkbox" name="decl_cond" value="embarazo"/> Aprendiz embarazada o en periodo de lactancia (hasta 1 año después del parto)</label>
+        <label><input type="checkbox" name="decl_cond" value="campesino"/> Aprendiz Campesino</label>
+        <label><input type="checkbox" name="decl_cond" value="rural"/> Aprendiz que vive en área rural</label>
+        <label><input type="checkbox" name="decl_cond" value="cabeza_familia"/> Aprendiz madre o padre cabeza de familia</label>
+        <label><input type="checkbox" name="decl_cond" value="discapacidad"/> Aprendiz en situación de discapacidad</label>
+        <label><input type="checkbox" name="decl_cond" value="violencia"/> Aprendiz víctima de violencia basada en género o violencia contra la mujer</label>
+      </div>
+    </div>
+
+    <!-- ══ PRIVACIDAD ══ -->
+    <p class="titulo-seccion">Aviso de privacidad y autorización de datos</p>
+
+    <div class="privacidad">
+      El SENA, en cumplimiento de la Ley 1581 de 2012 y el Decreto 1377 de 2013, informa que los datos suministrados serán manejados con las medidas técnicas, humanas y administrativas necesarias. Con la aceptación, el aprendiz autoriza el tratamiento de sus datos personales para los fines institucionales descritos en la política de privacidad.
+    </div>
+
+    <div class="campo">
+      <span class="etiqueta">¿Autoriza la entrega de su información para verificar la veracidad de los datos? <span class="req">*</span></span>
+      <div class="opciones">
+        <label><input type="radio" name="autoriza" value="si" required/> Sí, autorizo</label>
+        <label><input type="radio" name="autoriza" value="no"/> No autorizo</label>
+      </div>
+    </div>
+    <div class="separador"></div>
+
+    <div class="campo">
+      <div class="opciones col">
+        <label>
+          <input type="checkbox" name="acepta_veracidad" required/>
+          Declaro que la información suministrada es verídica y completa. Entiendo que reportar información falsa es un delito. <span class="req">*</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- ══ FIRMA DEL APRENDIZ ══ -->
+    <p class="titulo-seccion">Firma del aprendiz</p>
+
+    <div class="campo">
+      <span class="etiqueta">Firma <span class="req">*</span></span>
+      <div class="firma-tabs">
+        <button type="button" class="tab activo" onclick="switchTab('aprendiz','dibujar',this)">✏️ Dibujar</button>
+        <button type="button" class="tab"         onclick="switchTab('aprendiz','subir',this)">📎 Subir imagen</button>
+      </div>
+
+      <div id="aprendiz-dibujar">
+        <div class="firma-box">
+          <canvas id="sigAprendiz"></canvas>
+          <div class="firma-barra">
+            <span>Firme con su dedo o mouse</span>
+            <button type="button" onclick="clearCanvas('sigAprendiz')">Borrar</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="aprendiz-subir" style="display:none">
+        <div class="upload-area" id="uploadAprendiz" onclick="document.getElementById('fileAprendiz').click()">
+          <input type="file" id="fileAprendiz" accept="image/*" onchange="handleFile(this,'aprendiz')"/>
+          <span class="upload-texto">📁 Haga clic para seleccionar</span>
+          <span class="upload-sub">PNG, JPG o GIF – máx. 5 MB</span>
+        </div>
+        <div id="nombreAprendiz"></div>
+      </div>
+    </div>
+    <div class="separador"></div>
+
+    <div class="campo">
+      <span class="etiqueta">Nombre completo <span class="req">*</span></span>
+      <input type="text" name="firma_nombre" required/>
+    </div>
+    <div class="separador"></div>
+
+    <div class="campo">
+      <span class="etiqueta">Documento de identificación <span class="req">*</span></span>
+      <input type="text" name="firma_doc" required/>
+    </div>
+
+    <!-- ══ FIRMA DEL REPRESENTANTE ══ -->
+    <p class="titulo-seccion">Firma del representante legal o tutor (si aplica)</p>
+
+    <div class="campo">
+      <span class="etiqueta">Firma del representante</span>
+      <div class="firma-tabs">
+        <button type="button" class="tab activo" onclick="switchTab('rep','dibujar',this)">✏️ Dibujar</button>
+        <button type="button" class="tab"         onclick="switchTab('rep','subir',this)">📎 Subir imagen</button>
+      </div>
+
+      <div id="rep-dibujar">
+        <div class="firma-box">
+          <canvas id="sigRep"></canvas>
+          <div class="firma-barra">
+            <span>Firme con su dedo o mouse</span>
+            <button type="button" onclick="clearCanvas('sigRep')">Borrar</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="rep-subir" style="display:none">
+        <div class="upload-area" id="uploadRep" onclick="document.getElementById('fileRep').click()">
+          <input type="file" id="fileRep" accept="image/*" onchange="handleFile(this,'rep')"/>
+          <span class="upload-texto">📁 Haga clic para seleccionar</span>
+          <span class="upload-sub">PNG, JPG o GIF – máx. 5 MB</span>
+        </div>
+        <div id="nombreRep"></div>
+      </div>
+    </div>
+    <div class="separador"></div>
+
+    <div class="campo">
+      <span class="etiqueta">Nombre completo del representante</span>
+      <input type="text" name="rep_firma_nombre"/>
+    </div>
+    <div class="separador"></div>
+
+    <div class="campo">
+      <span class="etiqueta">Documento de identificación del representante</span>
+      <input type="text" name="rep_firma_doc"/>
+    </div>
+
+    <!-- ENVIAR -->
+    <div class="fila-enviar">
+      <button type="submit" class="btn-enviar">Enviar solicitud</button>
+    </div>
+
+  </form>
+
+  <div class="pie">
+    SENA · <a href="#">GFPI-F-027 V09</a> · Gestión de Formación Profesional Integral
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-fondo" id="modalFondo">
+  <div class="modal">
+    <div style="font-size:44px;margin-bottom:12px">✅</div>
+    <h2>¡Solicitud enviada!</h2>
+    <p>Su Formato de Registro Socioeconómico fue enviado correctamente. El equipo del centro de formación validará la información y le notificará sobre el proceso de adjudicación.</p>
+    <button class="btn-ok" onclick="document.getElementById('modalFondo').classList.remove('show')">Cerrar</button>
+  </div>
+</div>
+
+<script>
+  // ── Tabs firma ──
+  function switchTab(firma, panel, btn) {
+    const dibujar = document.getElementById(firma + '-dibujar');
+    const subir   = document.getElementById(firma + '-subir');
+    const tabs    = btn.closest('.firma-tabs').querySelectorAll('.tab');
+    tabs.forEach(t => t.classList.remove('activo'));
+    btn.classList.add('activo');
+    dibujar.style.display = panel === 'dibujar' ? '' : 'none';
+    subir.style.display   = panel === 'subir'   ? '' : 'none';
+  }
+
+  // ── Upload handler ──
+  function handleFile(input, key) {
+    const file = input.files[0];
+    if (!file) return;
+    const div = document.getElementById('nombre' + key.charAt(0).toUpperCase() + key.slice(1));
+    div.innerHTML = `<div class="archivo-nombre">📎 ${file.name}</div>`;
+  }
+
+  // Drag & drop
+  ['uploadAprendiz','uploadRep'].forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('dragover',  e => { e.preventDefault(); el.classList.add('drag-over'); });
+    el.addEventListener('dragleave', () => el.classList.remove('drag-over'));
+    el.addEventListener('drop', e => {
+      e.preventDefault(); el.classList.remove('drag-over');
+      const fileInput = el.querySelector('input[type="file"]');
+      fileInput.files = e.dataTransfer.files;
+      fileInput.dispatchEvent(new Event('change'));
+    });
+  });
+
+  // ── Canvas ──
+  const canvases = {};
+
+  function initCanvas(id) {
+    const c = document.getElementById(id);
+    const ctx = c.getContext('2d');
+    let draw = false;
+    c.width  = c.offsetWidth;
+    c.height = 130;
+    ctx.strokeStyle = '#263238';
+    ctx.lineWidth   = 1.8;
+    ctx.lineCap     = 'round';
+    ctx.lineJoin    = 'round';
+    canvases[id] = { c, ctx, draw };
+
+    function pt(e) {
+      const r = c.getBoundingClientRect();
+      const s = e.touches ? e.touches[0] : e;
+      return { x: s.clientX - r.left, y: s.clientY - r.top };
+    }
+    c.addEventListener('mousedown',  e => { canvases[id].draw=true; ctx.beginPath(); const p=pt(e); ctx.moveTo(p.x,p.y); });
+    c.addEventListener('mousemove',  e => { if(!canvases[id].draw) return; const p=pt(e); ctx.lineTo(p.x,p.y); ctx.stroke(); });
+    c.addEventListener('mouseup',    () => canvases[id].draw=false);
+    c.addEventListener('mouseleave', () => canvases[id].draw=false);
+    c.addEventListener('touchstart', e => { e.preventDefault(); canvases[id].draw=true; ctx.beginPath(); const p=pt(e); ctx.moveTo(p.x,p.y); }, {passive:false});
+    c.addEventListener('touchmove',  e => { e.preventDefault(); if(!canvases[id].draw) return; const p=pt(e); ctx.lineTo(p.x,p.y); ctx.stroke(); }, {passive:false});
+    c.addEventListener('touchend',   () => canvases[id].draw=false);
+  }
+
+  function clearCanvas(id) {
+    const { c, ctx } = canvases[id];
+    ctx.clearRect(0,0,c.width,c.height);
+  }
+
+  function isEmpty(id) {
+    const { c, ctx } = canvases[id];
+    return !ctx.getImageData(0,0,c.width,c.height).data.some(v=>v!==0);
+  }
+
+  window.addEventListener('resize', () => {
+    Object.keys(canvases).forEach(id => {
+      const { c, ctx } = canvases[id];
+      c.width = c.offsetWidth; c.height = 130;
+      ctx.strokeStyle = '#263238'; ctx.lineWidth = 1.8;
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    });
+  });
+
+  initCanvas('sigAprendiz');
+  initCanvas('sigRep');
+
+  // ── Submit ──
+  document.getElementById('mainForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (!this.checkValidity()) { this.reportValidity(); return; }
+    const aprendizDibuja = document.getElementById('aprendiz-dibujar').style.display !== 'none';
+    if (aprendizDibuja && isEmpty('sigAprendiz')) {
+      alert('Por favor agregue la firma del aprendiz antes de enviar.');
+      return;
+    }
+    document.getElementById('modalFondo').classList.add('show');
+    this.reset();
+    clearCanvas('sigAprendiz');
+    clearCanvas('sigRep');
+  });
+</script>

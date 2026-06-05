@@ -1,0 +1,92 @@
+<!-- NAV -->
+ 
+<nav id="inicio">
+  <a href="#inicio">Inicio</a>
+  <a href="#nosotros">Nosotros</a>
+  <a href="#servicios">Servicios</a>
+  <a href="#Informacion">Informacion</a>
+  <a href="#contacto">Contacto</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-brand">
+    <h1>SGBB</h1>
+    <p>Sistema de Gestión de Beneficios SENA</p>
+  </div>
+    <img src="IMG/LOGIN.png" alt="Equipo SENA" class="hero-img" />
+
+  
+</section>
+
+<!-- MISSION -->
+<section class="mission" id="nosotros">
+  <p>
+    En Bienestar, nuestro compromiso fundamental es garantizar que ningún aprendiz abandone sus sueños por falta de
+    recursos. Por ello, ponemos en primer lugar la gestión y entrega de los apoyos económicos, asegurando un respaldo
+    real para la formación íntegra.
+  </p>
+</section>
+
+<!-- WHAT IS SGBS -->
+<section class="what-section" id="servicios">
+  <h2>¿Que es el SGBS?</h2>
+  <p>
+    El Sistema de Gestión de Beneficios SENA (SGBS) es una plataforma digital diseñada para facilitar el acceso
+    de los aprendices a los diferentes apoyos y beneficios que ofrece el SENA. A través de esta herramienta,
+    los aprendices pueden gestionar solicitudes, consultar convocatorias y hacer seguimiento a sus procesos
+    de bienestar de manera ágil y transparente, fortaleciendo su permanencia y éxito en la formación.
+  </p>
+</section>
+
+<!-- LOGIN -->
+<section class="login-section">
+  <h2>Iniciar Sesión</h2>
+  <div class="role-tabs">
+    <button class="tab-btn active" onclick="setRole(this)">Aprendiz</button>
+    <button class="tab-btn" onclick="setRole(this)">Administrador</button>
+  </div>
+  <div class="login-card">
+    <div class="login-form">
+      <div class="field-wrap">
+        <span class="icon">✉️</span>
+        <input type="text" placeholder="Correo electrónico" />
+      </div>
+      <div class="field-wrap">
+        <span class="icon">🔒</span>
+        <input type="password" placeholder="Contraseña" />
+      </div>
+      <button class="btn-ingresar">INGRESAR</button>
+      <span class="forgot-link">¿Olvidaste tu contraseña?</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contacto">
+  <p>
+    Aquí encuentras información sobre cada una de las convocatorias y su función, además de cómo
+    puedes interactuar con la plataforma en base a tu rol.
+  </p>
+  <div class="footer-cards">
+    <div class="footer-card">
+      <div class="icon-circle">👤</div>
+      <span>Manual de Usuario<br>Administrador</span>
+    </div>
+    <div class="footer-card">
+      <div class="icon-circle">📋</div>
+      <span>Información<br>de las<br>Convocatorias</span>
+    </div>
+    <div class="footer-card" id="Informacion">
+      <div class="icon-circle">👥</div>
+      <span>Manual de Usuario<br>Aprendiz</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function setRole(btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+</script>
