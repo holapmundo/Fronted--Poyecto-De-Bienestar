@@ -1,9 +1,13 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-home-aprendiz',
-  imports: [],
+  standalone: true,
+  imports:[RouterLink],
   templateUrl: './home-aprendiz.html',
-  styleUrls: ['./home-aprendiz.css'],
+  styleUrls: ['./home-aprendiz.css']
 })
-export class HomeAprendiz {}
+export class HomeAprendizComponent {
+  nombre = "Camila Orozco";
+}
