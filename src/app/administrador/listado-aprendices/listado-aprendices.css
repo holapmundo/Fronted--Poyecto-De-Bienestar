@@ -1,0 +1,311 @@
+.main {
+  flex: 1;
+  min-height: 100vh;
+  background-color: #f5f6fa;
+  box-sizing: border-box;
+  padding: 30px 26px;
+}
+
+.contenedor-principal {
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  font-size: 13px;
+  color: #8a8a8a;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.breadcrumb-activo {
+  color: #4a4a4a;
+}
+
+/* Tarjetas resumen */
+.tarjetas-resumen {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.tarjeta {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 220px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+.tarjeta-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.tarjeta-titulo {
+  font-size: 13px;
+  color: #8a8a8a;
+  margin-bottom: 6px;
+}
+
+.tarjeta-numero {
+  font-size: 28px;
+  font-weight: 700;
+  color: #2e2e2e;
+  margin-bottom: 6px;
+}
+
+.tarjeta-variacion {
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tarjeta-variacion.negativo {
+  color: #e57373;
+}
+
+.flecha {
+  font-size: 12px;
+}
+
+.tarjeta-icono {
+  font-size: 22px;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icono-rojo {
+  background-color: #fdecea;
+  color: #e57373;
+}
+
+.icono-verde {
+  background-color: #e7f6ed;
+  color: #4caf7d;
+}
+
+/* Barra de acciones */
+.barra-acciones {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.boton-filtrar,
+.boton-priorizacion {
+  background-color: #ffffff;
+  border: 1px solid #4caf7d;
+  color: #4caf7d;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.boton-filtrar:hover,
+.boton-priorizacion:hover,
+.boton-filtrar:active,
+.boton-priorizacion:active {
+  background-color: #4caf7d;
+  color: #ffffff;
+}
+
+.select-orden {
+  background-color: #ffffff;
+  border: 1px solid #4caf7d;
+  color: #4caf7d;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Tabla */
+.tabla-contenedor {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 10px 20px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  overflow-x: auto;
+}
+
+.tabla-aprendices {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+}
+
+.tabla-aprendices thead th {
+  text-align: left;
+  font-size: 12px;
+  color: #9a9a9a;
+  font-weight: 600;
+  padding: 14px 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.tabla-aprendices tbody td {
+  padding: 14px 10px;
+  font-size: 14px;
+  color: #4a4a4a;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.tabla-aprendices tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Select de acciones */
+.celda-acciones {
+  position: relative;
+}
+
+.select-acciones {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border: 1px solid #4caf7d;
+  color: #4caf7d;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  min-width: 110px;
+  user-select: none;
+}
+
+.flecha-select {
+  font-size: 10px;
+  transition: transform 0.2s ease;
+}
+
+.flecha-select.abierta {
+  transform: rotate(180deg);
+}
+
+.menu-opciones {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 6px 0;
+  width: 180px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  z-index: 10;
+}
+
+.menu-opciones li {
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #4a4a4a;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.menu-opciones li:hover {
+  background-color: #f0f8f4;
+  color: #4caf7d;
+}
+
+/* Status badges */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.status-punto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-adjudicado {
+  color: #4caf7d;
+}
+.status-adjudicado .status-punto {
+  background-color: #4caf7d;
+}
+
+.status-revisar {
+  color: #f0ad4e;
+}
+.status-revisar .status-punto {
+  background-color: #f0ad4e;
+}
+
+.status-proceso {
+  color: #f0ad4e;
+}
+.status-proceso .status-punto {
+  background-color: #f0ad4e;
+}
+
+.status-no-adjudicado {
+  color: #e57373;
+}
+.status-no-adjudicado .status-punto {
+  background-color: #e57373;
+}
+
+
+.contenedor{
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/*MENU*/
+
+.logo-icon {
+    width: 100px; 
+    height: 100px; 
+    background-image: url('/assets/img/Logo-SENA.png'); 
+    background-size: contain; 
+    background-repeat: no-repeat; 
+    background-position: center;
+}
+
+
+
+.sidebar{
+    width: 260px;
+    flex-shrink: 0;
+}
+
+.sidebar-nav .nav-item:hover,
+.sidebar-nav .nav-item.active {
+    background: #d1bdd5b7;
+}
+
+.main{
+    flex: 1;
+    padding: 30px;
+}

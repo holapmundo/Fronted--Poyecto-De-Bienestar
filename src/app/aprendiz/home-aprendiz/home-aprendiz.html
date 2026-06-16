@@ -1,0 +1,96 @@
+<header>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <div class="logo">
+        <h2>SGBS</h2>
+        <p>Sistema de Gestión Beneficios SENA</p>
+    </div>
+
+    <nav>
+        <a routerLink="/aprendiz/home-aprendiz">
+            Inicio
+        </a>
+        <a routerLink="/aprendiz/informacion-convocatorias">
+            Información
+        </a>
+        <a routerLink="/aprendiz/perfil-aprendiz">
+            Perfil
+        </a>
+    </nav>
+
+    <button sclass="logout">
+        Cerrar sesión
+    </button>
+
+</header>
+
+<section class="bienvenida">
+
+    <h1>
+        Bienvenid@ a la plataforma
+        <span>{{nombre}}</span>
+    </h1>
+
+</section>
+
+<section class="banner">
+
+    <div class="texto">
+        EN EL SGBA PRIORIZAMOS LA CALIDAD DE LAS
+        CONVOCATORIAS AQUI PODRAS PARTICIPAR EN
+        ELLAS, VER SU INFORMACION DE UNA FORMA
+        MAS FACIL Y RAPIDA, ADEMÁS DE VER LOS BENEFICIOS
+        QUE TIENES DISPONIBLES.
+    </div>
+
+</section>
+
+<section class="cards">
+
+    <div class="card">
+
+        <h4>Beneficio actual</h4>
+
+        <p>Ración alimentaria</p>
+
+    </div>
+
+    <div class="card">
+
+        <h4>Estado del beneficio</h4>
+
+        <p>Activo</p>
+
+    </div>
+
+    <div class="card">
+
+        <h4>Especialidad</h4>
+
+        <p>
+            TECNÓLOGO EN ANÁLISIS Y
+            DESARROLLO DE SOFTWARE
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h4>Estado actual</h4>
+
+        <p>Etapa lectiva</p>
+
+    </div>
+
+</section>
+
+<div class="boton">
+      
+    <button 
+    class="btn-ingresar" (click)="VerConvocatorias()">VER CONVOCATORIAS
+    </button>
+
+
+</div>

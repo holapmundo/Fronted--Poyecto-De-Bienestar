@@ -1,0 +1,122 @@
+<div class="contenedor">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+        <div class="logo-icon"></div>
+        <div class="logo-text">
+        <div class="bold">SGBS</div>
+        <div class="sub">Sistema de Gestión<br>Beneficios SENA</div>
+      </div>
+    </div>
+
+  <nav class="sidebar-nav">
+      <a class="nav-item active" routerLink="/administrador/home-admin">
+        <span class="icon"></span> Inicio
+      </a>
+      <a class="nav-item" routerLink="/administrador/subir-convocatoria">
+        <span class="icon"></span> Subir Convocatoria
+      </a>
+      <a class="nav-item" routerLink="/administrador/listado-aprendices">
+        <span class="icon"></span> Aprendices
+      </a>
+  </nav>
+
+    <div class="sidebar-footer">
+      <a class="nav-item" routerLink="/">
+        <span class="icon"></span> Login
+      </a>
+      <a class="nav-item" href="#">
+        <span class="icon"></span> Salir
+      </a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="contenedor-principal">
+
+      <!-- Breadcrumb -->
+      <div class="breadcrumb">
+        CONVOCATORIAS &gt; Apoyo de alimentacion &gt; <span class="breadcrumb-activo">Lista aprendices</span>
+      </div>
+
+  <!-- Tarjetas resumen -->
+  <div class="tarjetas-resumen">
+    <div class="tarjeta">
+      <div class="tarjeta-info">
+        <span class="tarjeta-titulo">Aprendices inscritos</span>
+        <span class="tarjeta-numero">{{ aprendicesInscritos }}</span>
+        <span class="tarjeta-variacion negativo">
+          <span class="flecha">↘</span> 15% De la vez pasada
+        </span>
+      </div>
+      <div class="tarjeta-icono icono-rojo">🚌</div>
+    </div>
+
+    <div class="tarjeta">
+      <div class="tarjeta-info">
+        <span class="tarjeta-titulo">Adjudicados</span>
+        <span class="tarjeta-numero">{{ adjudicados }}</span>
+        <span class="tarjeta-variacion negativo">
+          <span class="flecha">↘</span> 5% De la vez pasada
+        </span>
+      </div>
+      <div class="tarjeta-icono icono-verde">🎓</div>
+    </div>
+  </div>
+
+  <!-- Barra de acciones (Filtrar + Priorización + Select orden) -->
+  <div class="barra-acciones">
+    <button class="boton-filtrar">Filtrar</button>
+    <button class="boton-priorizacion">Priorización automática</button>
+
+    <select class="select-orden" //[(ngModel)]="ordenSeleccionado" (change)="filtrar()"
+    >
+      <option value="" disabled selected>Ordenar por...</option>
+      <option value="mayor">Mayor a menor (priorización)</option>
+      <option value="menor">Menor a mayor (priorización)</option>
+      <option value="inscripcion">Orden de inscripción</option>
+    </select>
+  </div>
+
+  <!-- Tabla -->
+  <div class="tabla-contenedor">
+    <table class="tabla-aprendices">
+      <thead>
+        <tr>
+          <th>Orden</th>
+          <th>Puntuacion</th>
+          <th>Numero de Identidad</th>
+          <th>Nombres Completo</th>
+          <th>Acciones</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let aprendiz of aprendices; let i = index">
+          <td>{{ aprendiz.orden.toString().padStart(2,'0') }}</td>
+          <td>{{ aprendiz.puntuacion }}</td>
+          <td>{{ aprendiz.numeroIdentidad }}</td>
+          <td>{{ aprendiz.nombreCompleto }}</td>
+          <td class="celda-acciones">
+            <div class="select-acciones" (click)="toggleAcciones(i)">
+              <span>Opciones</span>
+              <span class="flecha-select" [class.abierta]="aprendiz.accionAbierta">▼</span>
+
+              <ul class="menu-opciones" *ngIf="aprendiz.accionAbierta">
+                <li (click)="ejecutarAccion('ver', aprendiz)">Ver Formulario</li>
+                <li (click)="ejecutarAccion('eliminar', aprendiz)">Eliminar Aprendiz</li>
+                <li (click)="ejecutarAccion('escribir', aprendiz)">Escribir a Aprendiz</li>
+              </ul>
+            </div>
+          </td>
+          <td>
+            <span class="status-badge" [ngClass]="getStatusClass(aprendiz.status)">
+              <span class="status-punto"></span>
+              {{ aprendiz.status }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>

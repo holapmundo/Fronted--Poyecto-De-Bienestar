@@ -1,0 +1,237 @@
+<div class="form-card">
+
+  <div class="sena-topbar"></div>
+
+  <!-- HEADER -->
+  <div class="form-header">
+    <div class="header-text">
+      <p class="sena-sup">Servicio Nacional de Aprendizaje · Bienestar al Aprendiz</p>
+      <h1>Acta de Compromiso del Aprendiz<br>como Beneficiario de Apoyo de Alimentación Temporal</h1>
+      <h2>Proceso de Gestión de Formación Profesional Integral</h2>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <div class="intro-block">
+    Este documento forma parte del procedimiento de entrega del beneficio de apoyo socioeconómico
+    otorgado por el <strong>SENA</strong> al aprendiz y es prueba del compromiso que este adquiere
+    con el SENA de cumplir el <em>Reglamento de Aprendices SENA</em>, con la permanencia en la
+    formación y con la excelencia académica.
+  </div>
+
+  <form id="mainForm" novalidate>
+
+    <!-- NOMBRE -->
+    <div class="form-field">
+      <span class="field-label">Nombre completo del aprendiz <span class="req">*</span></span>
+      <div class="name-row">
+        <div>
+          <input type="text" name="nombre" placeholder="Nombres" required />
+          <span class="sub-label">Nombres</span>
+        </div>
+        <div>
+          <input type="text" name="apellido" placeholder="Apellidos" required />
+          <span class="sub-label">Apellidos</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- TIPO DE DOCUMENTO -->
+    <div class="form-field">
+      <span class="field-label">Tipo de documento de identidad <span class="req">*</span></span>
+      <div class="options-list inline">
+        <label class="opt-label">
+          <input type="radio" name="tipo_doc" value="cc" required /> Cédula de Ciudadanía
+        </label>
+        <label class="opt-label">
+          <input type="radio" name="tipo_doc" value="ti" /> Tarjeta de Identidad
+        </label>
+        <label class="opt-label">
+          <input type="radio" name="tipo_doc" value="otro" /> Otro
+        </label>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- NÚMERO DE DOCUMENTO -->
+    <div class="form-field">
+      <span class="field-label">Número de documento <span class="req">*</span></span>
+      <input type="text" name="num_doc" class="input-small" placeholder="Ej. 1234567890" required />
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- PROGRAMA Y FICHA -->
+    <div class="form-field">
+      <span class="field-label">Programa de formación y número de ficha <span class="req">*</span></span>
+      <div class="two-col">
+        <div>
+          <input type="text" name="programa" placeholder="Nombre del programa" required />
+          <span class="sub-label">Programa de formación</span>
+        </div>
+        <div>
+          <input type="text" name="ficha" placeholder="Ej. 3234687" required />
+          <span class="sub-label">Número de ficha</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- CENTRO -->
+    <div class="form-field">
+      <span class="field-label">Centro de formación</span>
+      <input type="text" name="centro"
+             value="Centro de Electricidad y Automatización Industrial – CEAI, SENA Regional Valle" />
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- COMPROMISOS -->
+    <div class="form-field">
+      <span class="field-label">Compromisos adquiridos con el SENA</span>
+    </div>
+
+    <div class="compromisos-block">
+      <p>
+        Como aprendiz beneficiario del <strong>Apoyo de Alimentación Temporal</strong>, me comprometo
+        con el Servicio Nacional de Aprendizaje – SENA, en mi calidad de aprendiz y como persona
+        responsable de mis actos, a:
+      </p>
+      <ul>
+        <li>Cumplir y promover las disposiciones contempladas en el Reglamento del Aprendiz SENA, del cual tengo conocimiento, así como las Normas de Convivencia Ciudadana en mi Centro de Formación.</li>
+        <li>Cumplir con las actividades de su proceso formativo manteniendo buen desempeño.</li>
+        <li>No ser sancionado.</li>
+        <li>Informar por escrito al subdirector de Centro su decisión de renunciar voluntariamente al apoyo de alimentación, cuando así suceda.</li>
+        <li>Informar oportunamente si deja de cumplir con alguno de los requisitos que lo habilitaron para inscribirse en la convocatoria.</li>
+        <li>Participar en mínimo un taller mensual que se programe en el marco de la ejecución del plan de acción de bienestar al aprendiz.</li>
+        <li>Hacer uso adecuado del apoyo asignado según el propósito de este.</li>
+      </ul>
+    </div>
+
+    <div class="divider" style="margin-top:24px;"></div>
+
+    <!-- DECLARACIÓN -->
+    <div class="form-field">
+      <span class="field-label">Declaración <span class="req">*</span></span>
+      <label class="opt-label">
+        <input type="checkbox" name="acepta" required />
+        Habiendo leído el contenido de este documento, manifiesto a través de mi firma estar de acuerdo y me comprometo a cumplir lo aquí descrito.
+      </label>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- FIRMA -->
+    <div class="form-field">
+      <span class="field-label">Firma del aprendiz <span class="req">*</span></span>
+      <div class="sig-wrapper">
+        <canvas id="sigCanvas"></canvas>
+        <div class="sig-bar">
+          <span>Firme aquí con su dedo o mouse</span>
+          <button type="button" onclick="clearSig()">Borrar firma</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- FECHA -->
+    <div class="form-field">
+      <span class="field-label">Fecha <span class="req">*</span></span>
+      <div class="fecha-row">
+        <div>
+          <input type="text" name="dia" placeholder="DD" maxlength="2" required />
+          <span class="sub-label">Día</span>
+        </div>
+        <div>
+          <input type="text" name="mes" placeholder="MM" maxlength="2" required />
+          <span class="sub-label">Mes</span>
+        </div>
+        <div>
+          <input type="text" name="anio" placeholder="AAAA" maxlength="4" required />
+          <span class="sub-label">Año</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENVIAR -->
+    <div class="submit-row">
+      <button type="submit" class="btn-submit">Enviar acta de compromiso</button>
+    </div>
+
+  </form>
+
+  <!-- FOOTER -->
+  <div class="form-footer">
+    SENA – Servicio Nacional de Aprendizaje &nbsp;·&nbsp; Bienestar al Aprendiz &nbsp;·&nbsp; Regional Valle
+  </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal-box">
+    <div class="ico">✅</div>
+    <h2>¡Acta registrada!</h2>
+    <p>
+      Su acta de compromiso fue enviada correctamente.<br>
+      Recuerde cumplir con todos los compromisos adquiridos con el SENA.
+    </p>
+    <button class="btn-ok" onclick="document.getElementById('modalBg').classList.remove('show')">
+      Cerrar
+    </button>
+  </div>
+</div>
+
+<script>
+  const canvas = document.getElementById('sigCanvas');
+  const ctx    = canvas.getContext('2d');
+  let drawing  = false;
+
+  function resize() {
+    canvas.width  = canvas.offsetWidth;
+    canvas.height = 130;
+    ctx.strokeStyle = '#1a3a1a';
+    ctx.lineWidth   = 1.8;
+    ctx.lineCap     = 'round';
+    ctx.lineJoin    = 'round';
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+
+  function pt(e) {
+    const r = canvas.getBoundingClientRect();
+    const s = e.touches ? e.touches[0] : e;
+    return { x: s.clientX - r.left, y: s.clientY - r.top };
+  }
+
+  canvas.addEventListener('mousedown',  e => { drawing = true; ctx.beginPath(); const p = pt(e); ctx.moveTo(p.x, p.y); });
+  canvas.addEventListener('mousemove',  e => { if (!drawing) return; const p = pt(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
+  canvas.addEventListener('mouseup',    () => drawing = false);
+  canvas.addEventListener('mouseleave', () => drawing = false);
+  canvas.addEventListener('touchstart', e => { e.preventDefault(); drawing = true; ctx.beginPath(); const p = pt(e); ctx.moveTo(p.x, p.y); }, { passive: false });
+  canvas.addEventListener('touchmove',  e => { e.preventDefault(); if (!drawing) return; const p = pt(e); ctx.lineTo(p.x, p.y); ctx.stroke(); }, { passive: false });
+  canvas.addEventListener('touchend',   () => drawing = false);
+
+  function clearSig() { ctx.clearRect(0, 0, canvas.width, canvas.height); }
+
+  function sigEmpty() {
+    return !ctx.getImageData(0, 0, canvas.width, canvas.height).data.some(v => v !== 0);
+  }
+
+  document.getElementById('mainForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (!this.checkValidity()) { this.reportValidity(); return; }
+    if (sigEmpty()) { alert('Por favor agregue su firma antes de enviar.'); return; }
+    document.getElementById('modalBg').classList.add('show');
+    this.reset();
+    clearSig();
+  });
+</script>
+
+

@@ -1,0 +1,302 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:#ececec;
+  color:#1f1f1f;
+  overflow-x:hidden;
+}
+
+/* ================= NAV ================= */
+
+nav{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:#1b5e20;
+  display:flex;
+  justify-content:center;
+  gap:25px;
+  padding:18px;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  font-weight:600;
+  transition:.3s;
+}
+
+nav a:hover{
+  color:#b8f0bc;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 80px;
+  min-height:350px;
+  background:#ffffff;
+}
+
+.hero-brand h1{
+  font-size:72px;
+  color:#2e7d32;
+  font-weight:800;
+}
+
+.hero-brand p{
+  font-size:18px;
+  color:#1b5e20;
+  font-weight:600;
+  text-transform:uppercase;
+  margin-top:10px;
+}
+
+.hero-img{
+  max-height:330px;
+  width:auto;
+}
+
+/* ================= MISION ================= */
+
+.mission{
+  background:#d6d6d6;
+  padding:35px 80px;
+}
+
+.mission p{
+  max-width:900px;
+  margin:auto;
+  text-align:center;
+  line-height:1.8;
+  font-size:14px;
+}
+
+/* ================= SGBS ================= */
+
+.what-section{
+  background:white;
+  text-align:center;
+  padding:70px 80px;
+}
+
+.what-section h2{
+  color:#1b5e20;
+  font-size:42px;
+  margin-bottom:25px;
+}
+
+.what-section p{
+  max-width:850px;
+  margin:auto;
+  line-height:1.9;
+  font-size:15px;
+}
+
+/* ================= LOGIN ================= */
+
+.login-section{
+  background:#ececec;
+  padding:70px 20px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.login-section h2{
+  font-size:40px;
+  color:#1b5e20;
+  margin-bottom:25px;
+}
+
+.selector-rol{
+  display:flex;
+  gap:15px;
+  margin-bottom:25px;
+}
+
+.selector-rol button{
+  width:170px;
+  padding:14px;
+  border:2px solid #4caf50;
+  background:white;
+  color:#4caf50;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:700;
+  transition:.3s;
+}
+
+.selector-rol button:hover{
+  background:#e8f5e9;
+}
+
+.selector-rol button.activo{
+  background:#4caf50;
+  color:white;
+}
+
+.login-form{
+  width:420px;
+  background:white;
+  padding:35px;
+  border-radius:15px;
+  box-shadow:0 8px 25px rgba(0,0,0,.12);
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.field-wrap{
+  position:relative;
+}
+
+.icon{
+  position:absolute;
+  left:12px;
+  top:50%;
+  transform:translateY(-50%);
+}
+
+.login-form input{
+  width:100%;
+  padding:12px 12px 12px 40px;
+  border:1px solid #ccc;
+  border-radius:8px;
+  outline:none;
+}
+
+.login-form input:focus{
+  border-color:#4caf50;
+}
+
+.btn-ingresar{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:8px;
+  background:#4caf50;
+  color:white;
+  font-weight:700;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.btn-ingresar:hover{
+  background:#388e3c;
+}
+
+.forgot-link{
+  text-align:center;
+  font-size:13px;
+  color:#2e7d32;
+  cursor:pointer;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+  background:#07310A;
+  color:white;
+  padding:60px 80px;
+}
+
+footer > p{
+  max-width:800px;
+  margin:auto;
+  text-align:center;
+  line-height:1.8;
+  margin-bottom:40px;
+}
+
+.footer-cards{
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  flex-wrap:wrap;
+}
+
+.footer-card{
+  width:220px;
+  background:rgba(255,255,255,.05);
+  padding:25px;
+  border-radius:15px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:15px;
+  transition:.3s;
+}
+
+.footer-card:hover{
+  transform:translateY(-5px);
+  background:rgba(255,255,255,.1);
+}
+
+.icon-circle{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  background:#1b5e20;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:30px;
+}
+
+.footer-card span{
+  text-align:center;
+  line-height:1.6;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+  .hero{
+    flex-direction:column;
+    text-align:center;
+    padding:40px 20px;
+  }
+
+  .hero-brand h1{
+    font-size:55px;
+  }
+
+  .hero-img{
+    max-height:250px;
+    margin-top:20px;
+  }
+
+  .mission,
+  .what-section,
+  footer{
+    padding-left:20px;
+    padding-right:20px;
+  }
+
+  .login-form{
+    width:100%;
+    max-width:420px;
+  }
+
+  .selector-rol{
+    flex-direction:column;
+  }
+
+  .selector-rol button{
+    width:100%;
+  }
+}

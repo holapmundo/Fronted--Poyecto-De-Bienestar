@@ -1,0 +1,273 @@
+<p>declaracion-juramentada works!</p>
+<div class="card">
+
+  <!-- ENCABEZADO -->
+  <div class="header">
+    <img src="img/logosena.png" alt="Logo SENA" height="64" />
+    <div>
+      <h1>FORMATO DECLARACIÓN JURAMENTADA</h1>
+      <p>Apoyo Socioeconómico 2026 · GFPI-G-007 V.16</p>
+    </div>
+  </div>
+
+  <form id="mainForm" novalidate>
+
+    <!-- TEXTO DECLARATORIO -->
+    <div class="declaracion">
+      <p>
+        En la ciudad/municipio
+        <input type="text" name="ciudad" placeholder="Ciudad o municipio" required />
+        , siendo el día
+        <input type="text" name="dia" class="corto" placeholder="DD" maxlength="2" required />
+        del mes de
+        <input type="text" name="mes" class="medio" placeholder="Mes" required />
+        del año 2026. Yo
+        <input type="text" name="nombre_completo" class="largo" placeholder="Nombre completo" required />
+        , identificado(a) con
+        <label class="radio-inline"><input type="radio" name="tipo_doc" value="CC" required /> CC</label>
+        <label class="radio-inline"><input type="radio" name="tipo_doc" value="TI" /> TI</label>
+        No.
+        <input type="text" name="numero_doc" class="medio" placeholder="Número" required />
+
+    </div>
+
+    <div class="separador"></div>
+
+    <!-- FIRMA -->
+    <div class="campo">
+      <label class="etiqueta">Firma <span class="req">*</span></label>
+
+      <div class="firma-tabs">
+        <button type="button" class="tab activo" onclick="cambiarTab('dibujar', this)">✏️ Dibujar firma</button>
+        <button type="button" class="tab" onclick="cambiarTab('subir', this)">📎 Subir archivo</button>
+      </div>
+
+      <div id="panel-dibujar">
+        <div class="firma-box">
+          <canvas id="sigCanvas"></canvas>
+          <div class="firma-barra">
+            <span>Firme aquí con su dedo o mouse</span>
+            <button type="button" onclick="limpiarFirma()">Borrar</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-subir" style="display: none;">
+        <label class="upload-area" id="uploadArea">
+          <input type="file" id="firmaArchivo" accept=".pdf,.png,.jpg,.jpeg" />
+          <div style="font-size: 36px;">📄</div>
+          <div class="upload-texto">Haga clic o arrastre su archivo aquí</div>
+          <div class="upload-sub">PDF, PNG o JPG · Máx. 5 MB</div>
+        </label>
+        <div id="archivoNombre" class="archivo-nombre" style="display: none;"></div>
+      </div>
+    </div>
+
+    <div class="separador"></div>
+
+    <!-- DATOS DEL DECLARANTE -->
+    <div class="titulo-seccion">Datos del Declarante</div>
+
+    <div class="campo">
+      <label class="etiqueta">Nombres y Apellidos <span class="req">*</span></label>
+      <div class="fila-dos">
+        <div>
+          <input type="text" name="nombres" required />
+          <span class="sub">Nombres</span>
+        </div>
+        <div>
+          <input type="text" name="apellidos" required />
+          <span class="sub">Apellidos</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="separador"></div>
+
+    <div class="campo">
+      <label class="etiqueta">Documento de Identidad <span class="req">*</span></label>
+      <div class="fila-dos">
+        <select name="tipo_documento" required>
+          <option value="" disabled selected>Tipo de documento</option>
+          <option value="CC">CC – Cédula de Ciudadanía</option>
+          <option value="TI">TI – Tarjeta de Identidad</option>
+          <option value="CE">CE – Cédula de Extranjería</option>
+          <option value="PA">PA – Pasaporte</option>
+        </select>
+        <input type="text" name="doc_numero" placeholder="Número de documento" required />
+      </div>
+    </div>
+
+    <div class="separador"></div>
+
+    <div class="campo">
+      <label class="etiqueta">Estado Civil <span class="req">*</span></label>
+      <div class="opciones">
+        <label><input type="radio" name="estado_civil" value="soltero" required /> Soltero(a)</label>
+        <label><input type="radio" name="estado_civil" value="casado" /> Casado(a)</label>
+        <label><input type="radio" name="estado_civil" value="union_libre" /> Unión libre</label>
+        <label><input type="radio" name="estado_civil" value="divorciado" /> Divorciado(a)</label>
+        <label><input type="radio" name="estado_civil" value="viudo" /> Viudo(a)</label>
+      </div>
+    </div>
+
+    <div class="separador"></div>
+
+    <div class="campo">
+      <label class="etiqueta">Dirección Domicilio</label>
+      <input type="text" name="dir_calle" placeholder="Dirección" style="margin-bottom: 10px;" />
+      <div class="fila-dos">
+        <input type="text" name="dir_ciudad" placeholder="Ciudad" />
+        <input type="text" name="dir_depto" placeholder="Departamento" />
+        <input type="text" name="dir_cp" placeholder="Código postal" />
+        <input type="text" name="dir_pais" placeholder="País" />
+      </div>
+    </div>
+
+    <div class="separador"></div>
+
+    <div class="campo">
+      <label class="etiqueta">Teléfono Celular <span class="req">*</span></label>
+      <input type="tel" name="telefono" placeholder="(000) 000-0000" class="input-chico" required />
+    </div>
+
+    <div class="separador"></div>
+
+    <div class="campo">
+      <label class="etiqueta">Correo Electrónico <span class="req">*</span></label>
+      <input type="email" name="email" class="input-chico" required />
+      <span class="sub">example@example.com</span>
+    </div>
+
+    <div class="fila-enviar">
+      <button type="submit" class="btn-enviar">Enviar Declaración</button>
+    </div>
+
+  </form>
+
+  <div class="pie">
+    SENA · Servicio Nacional de Aprendizaje ·
+    <a href="https://www.sena.edu.co" target="_blank">www.sena.edu.co</a>
+  </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal-fondo" id="modalBg">
+  <div class="modal">
+    <div style="font-size: 44px; margin-bottom: 14px;">✅</div>
+    <h2>¡Declaración enviada!</h2>
+    <p>Su declaración juramentada fue registrada correctamente.<br>Guarde una copia para sus archivos.</p>
+    <button class="btn-ok" onclick="document.getElementById('modalBg').style.display='none'">Cerrar</button>
+  </div>
+</div>
+
+<script>
+  var canvas    = document.getElementById('sigCanvas');
+  var ctx       = canvas.getContext('2d');
+  var dibujando = false;
+  var tabActual = 'dibujar';
+
+  function ajustarCanvas() {
+    canvas.width  = canvas.offsetWidth;
+    canvas.height = 130;
+    ctx.strokeStyle = '#263238';
+    ctx.lineWidth   = 1.8;
+    ctx.lineCap     = 'round';
+    ctx.lineJoin    = 'round';
+  }
+  window.addEventListener('resize', ajustarCanvas);
+  ajustarCanvas();
+
+  function punto(e) {
+    var r = canvas.getBoundingClientRect();
+    var s = e.touches ? e.touches[0] : e;
+    return { x: s.clientX - r.left, y: s.clientY - r.top };
+  }
+
+  canvas.addEventListener('mousedown', function(e) {
+    dibujando = true;
+    ctx.beginPath();
+    var p = punto(e); ctx.moveTo(p.x, p.y);
+  });
+  canvas.addEventListener('mousemove', function(e) {
+    if (!dibujando) return;
+    var p = punto(e); ctx.lineTo(p.x, p.y); ctx.stroke();
+  });
+  canvas.addEventListener('mouseup',    function() { dibujando = false; });
+  canvas.addEventListener('mouseleave', function() { dibujando = false; });
+
+  canvas.addEventListener('touchstart', function(e) {
+    e.preventDefault(); dibujando = true;
+    ctx.beginPath(); var p = punto(e); ctx.moveTo(p.x, p.y);
+  }, { passive: false });
+  canvas.addEventListener('touchmove', function(e) {
+    e.preventDefault(); if (!dibujando) return;
+    var p = punto(e); ctx.lineTo(p.x, p.y); ctx.stroke();
+  }, { passive: false });
+  canvas.addEventListener('touchend', function() { dibujando = false; });
+
+  function limpiarFirma() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+
+  function firmaVacia() {
+    return !ctx.getImageData(0, 0, canvas.width, canvas.height).data.some(function(v) { return v !== 0; });
+  }
+
+  // Pestañas
+  function cambiarTab(tab, boton) {
+    tabActual = tab;
+    document.querySelectorAll('.tab').forEach(function(b) { b.classList.remove('activo'); });
+    boton.classList.add('activo');
+    document.getElementById('panel-dibujar').style.display = tab === 'dibujar' ? 'block' : 'none';
+    document.getElementById('panel-subir').style.display   = tab === 'subir'   ? 'block' : 'none';
+    if (tab === 'dibujar') ajustarCanvas();
+  }
+
+  // Subir archivo
+  var inputArchivo = document.getElementById('firmaArchivo');
+  var nombreDiv    = document.getElementById('archivoNombre');
+  var uploadArea   = document.getElementById('uploadArea');
+
+  inputArchivo.addEventListener('change', function() {
+    if (this.files.length === 0) return;
+    if (this.files[0].size > 5 * 1024 * 1024) {
+      alert('El archivo supera el límite de 5 MB.');
+      this.value = '';
+      nombreDiv.style.display = 'none';
+      return;
+    }
+    nombreDiv.textContent   = '✅ ' + this.files[0].name;
+    nombreDiv.style.display = 'block';
+  });
+
+  uploadArea.addEventListener('dragover',  function(e) { e.preventDefault(); uploadArea.classList.add('drag-over'); });
+  uploadArea.addEventListener('dragleave', function()  { uploadArea.classList.remove('drag-over'); });
+  uploadArea.addEventListener('drop', function(e) {
+    e.preventDefault();
+    uploadArea.classList.remove('drag-over');
+    if (e.dataTransfer.files.length > 0) {
+      inputArchivo.files = e.dataTransfer.files;
+      inputArchivo.dispatchEvent(new Event('change'));
+    }
+  });
+
+  // Enviar
+  document.getElementById('mainForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (!this.checkValidity()) { this.reportValidity(); return; }
+    if (tabActual === 'dibujar' && firmaVacia()) {
+      alert('Por favor dibuje su firma antes de enviar.'); return;
+    }
+    if (tabActual === 'subir' && inputArchivo.files.length === 0) {
+      alert('Por favor suba un archivo de firma antes de enviar.'); return;
+    }
+    document.getElementById('modalBg').style.display = 'flex';
+    this.reset();
+    limpiarFirma();
+    nombreDiv.style.display = 'none';
+  });
+</script>
+
+

@@ -1,0 +1,173 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:#f7f9fc;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 15px; 
+    background: white;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.05); 
+}
+
+
+.logo h2{
+    color:#39b54a;
+    font-size:30px;
+}
+
+.logo p{
+    font-size:13px;
+    color:#666;
+}
+
+nav a{
+    text-decoration:none;
+    color:#333;
+    margin:0 15px;
+    font-weight:500;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#39b54a;
+}
+
+.logout{
+  background:#ececec;
+  padding:70px 20px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+
+.logout-section h2{
+  font-size:40px;
+  color:#43A046;
+  margin-bottom:25px;
+}
+
+/* BIENVENIDA */
+
+.bienvenida{
+    text-align:center;
+    margin-top:40px;
+}
+
+.bienvenida h1{
+    font-size:30px;
+    color:#333;
+}
+
+.bienvenida span{
+    color:#39b54a;
+}
+
+/* BANNER */
+
+.banner{
+    width:90%;
+    margin:40px auto;
+    background:linear-gradient(135deg,#39b54a,#2f9240);
+    border-radius:20px;
+    padding:40px;
+    box-shadow:0 8px 20px rgba(57,181,74,.3);
+}
+
+.texto{
+    color:white;
+    text-align:center;
+    font-size:20px;
+    font-weight:500;
+    line-height:1.5;
+}
+
+/* CARDS */
+.cards {
+    width: 90%;
+    margin: 40px auto; 
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: #f6f8fc; 
+    border: 1px solid #e1e6f0;
+    border-radius: 14px; 
+    padding: 20px 25px; 
+    box-shadow: 0 4px 12px rgba(206, 205, 237, 0.251); 
+}
+
+.card h4 {
+    color: #606770; 
+    margin: 0 0 8px 0;
+    font-size: 14px; 
+    font-weight: 500;
+}
+
+.card p {
+    color: #2d3136; 
+    margin: 0;
+    font-size: 15px; 
+    font-weight: 600; 
+    line-height: 1.4; 
+}
+
+
+/* BOTON */
+
+.boton{
+    text-align:center;
+    margin:50px 0;
+}
+
+.boton button{
+    background:#1b921b;
+    color:rgb(244, 251, 244);
+    border: #1b921b 2px solid;
+    padding:15px 35px;
+    border-radius:2px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.boton button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 5px 15px rgba(250, 255, 193, 0.982);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    header{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .bienvenida h1{
+        font-size:28px;
+    }
+
+    .texto{
+        font-size:20px;
+    }
+}
