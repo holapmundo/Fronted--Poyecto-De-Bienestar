@@ -12,12 +12,15 @@
       <a class="nav-item active" routerLink="/administrador/home-admin">
         <span class="icon"></span> Inicio
       </a>
-      <a class="nav-item" routerLink="/administrador/subir-convocatoria">
-        <span class="icon"></span> Subir Convocatoria
-      </a>
-      <a class="nav-item" routerLink="/administrador/listado-aprendices">
-        <span class="icon"></span> Aprendices
-      </a>
+     <!-- <a class="nav-item" routerLink="/administrador/subir-convocatoria"> -->>
+        
+
+<select id="ConvocatoriaS" (change)="navegar($event)">
+  <option value="" disabled selected>Seleccione una convocatoria</option>
+  <option value="/administrador/listado-aprendices">Convocatoria de Transporte</option>
+  <option value="/administrador/listado-aprendices2">Convocatoria de Alimentación</option>
+</select>
+
   </nav>
 
     <div class="sidebar-footer">

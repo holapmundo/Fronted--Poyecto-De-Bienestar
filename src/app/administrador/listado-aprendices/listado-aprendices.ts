@@ -2,7 +2,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 interface Aprendiz {
   orden: number;
@@ -14,6 +14,19 @@ interface Aprendiz {
 }
 
 
+
+export class MiComponenteComponent {
+
+constructor(private router: Router) {}
+
+  navegar(event: Event): void {
+    // Código aquí
+  }
+
+}
+
+
+
 @Component({
   selector: 'app-listado-aprendices',
   standalone: true,
@@ -22,6 +35,20 @@ interface Aprendiz {
   styleUrls: ['./listado-aprendices.css', '../admin-menu.css'],
 })
 export class ListadoAprendices {
+  constructor(private router: Router) {}
+  navegar(event: Event): void {
+  const select = event.target as HTMLSelectElement;
+
+  switch (select.value) {
+    case 'transporte':
+      this.router.navigate(['/formularios/transporte']);
+      break;
+
+    case 'alimentacion':
+      this.router.navigate(['/formularios/alimentacion']);
+      break;
+  }
+}
 
   aprendicesInscritos: number = 340;
   adjudicados: number = 120;
@@ -41,8 +68,7 @@ export class ListadoAprendices {
 
   aprendicesOriginal: Aprendiz[] = [];
 
-  constructor() {}
-
+  
   ngOnInit(): void {
     // Guardamos el orden original (orden de inscripción)
     this.aprendicesOriginal = [...this.aprendices].map(a => ({ ...a }));
